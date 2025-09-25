@@ -1,0 +1,82 @@
+### เพิ่มเที่ยวรถไฟ
+POST http://127.0.0.1:8000/traintrips/
+Content-Type: application/json
+
+{
+  "trip_id": 1,
+  "train_name": "ธรรมดา 275",
+  "start": "Bangkok",
+  "end": "Ban klong luk border",
+  "stations": [
+    "Bangkok", "Phaya Thai", "Makkasan", "Asok", "Khlong Tan",
+    "Hua mak", "Ban thap chang", "Soi wat lan boon", "Lat krabang",
+    "Phra chom kao", "Hua takhe", "Khlong Luang haeng", "Khlong om Chonlahon",
+    "Preng", "Khlong Khwaeng Klan", "Khlong Bang hra", "Bang Toei",
+    "Chacheongsao junction", "Bang am rieo", "Khlong ip Kao un tion",
+    "Yothaa", "Ban ang", "Ban a hli", "Prachinburi", "Kho Maok", "Prahantaham",
+    "Ban Dong Bang", "Ban hrom aeng", "Kabin buri", "Nong ang", "Phra rong",
+    "Ban Kaeng", "Sala Lamuan", "Sa Kaeo", "Tha Kaem", "Huai Chot",
+    "Watthana ahon", "Huai Duea", "Aranyaprathet", "Ban klong luk border"
+  ]
+}
+
+
+
+### เพิ่มรายละเอียดขบวนรถไฟ
+POST http://127.0.0.1:8000/trains/
+Content-Type: application/json
+
+{
+  "train_name": "ธรรมดา 275",
+  "trip_id": 1,
+  "start": "Bangkok",
+  "end": "Ban klong luk border",
+  "coaches": [
+    {"type": "First class", "count": 2, "seats_per_coach": 20},
+    {"type": "Reserved only", "count": 2, "seats_per_coach": 40},
+    {"type": "Non-reserved", "count": 3, "seats_per_coach": 50}
+  ]
+}
+
+
+
+### สั่งจองตั๋ว
+POST http://127.0.0.1:8000/tickets/
+Content-Type: application/json
+
+{
+  "ticket_id": 5001,
+  "trip_id": 1,
+  "train_name": "ธรรมดา 275",
+  "coach_type": "First class",
+  "quantity": 3
+}
+
+
+### สั่งจองที่นั่ง
+POST http://127.0.0.1:8000/seats/
+Content-Type: application/json
+
+{
+  "seat_id": 9002,
+  "trip_id": 1,
+  "train_name": "ธรรมดา 275",
+  "start": "Bangkok",
+  "end": "Ban klong luk border",
+  "station": "Phra chom kao",
+  "coach_type": "First class",
+  "seat_number": "2B",
+  "passenger_name": "Apinan Panya"
+}
+
+
+
+### แสดงข้อมูลทั้งหมด
+GET http://127.0.0.1:8000/traintrips/
+GET http://127.0.0.1:8000/traintrips/?train_name=ธรรมดา 275
+
+GET http://127.0.0.1:8000/trains/
+GET http://127.0.0.1:8000/trains/?train_name=ธรรมดา 275
+
+GET http://127.0.0.1:8000/tickets/
+GET http://127.0.0.1:8000/seats/
